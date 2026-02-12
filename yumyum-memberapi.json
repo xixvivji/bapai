@@ -1,0 +1,991 @@
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "냠냠코치 API 명세서",
+    "description": "AI 기반 식단 코칭 서비스 [냠냠코치]의 REST API 문서입니다.",
+    "version": "v1.0.0"
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "security": [
+    {
+      "Bearer Auth": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "1. 회원(Member) API",
+      "description": "회원가입, 로그인, 마이페이지 등 회원 관련 기능"
+    }
+  ],
+  "paths": {
+    "/api/members/check-password": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "비밀번호 확인",
+        "description": "정보 수정 전 본인 확인용",
+        "operationId": "checkPassword",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "password": "1234"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members/check-new-password": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "새 비밀번호 중복 확인",
+        "description": "새 비밀번호가 현재 비밀번호와 같은지 확인합니다. (같으면 409, 다르면 200)",
+        "operationId": "checkNewPassword",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "newPassword": "1234"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/verify-reset": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "비밀번호 찾기 1단계 (본인확인)",
+        "description": "아이디, 이메일, 인증번호가 일치하는지 확인합니다.",
+        "operationId": "verifyForReset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "username": "ssafy_king",
+                "email": "test01@ssafy.com",
+                "code": "123456"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/signup": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "일반 회원가입 (1단계)",
+        "description": "아이디, 이메일, 비밀번호, 이름, 닉네임을 입력받아 계정을 생성합니다.",
+        "operationId": "signup",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberDto"
+              },
+              "example": {
+                "username": "ssafy_king",
+                "email": "test@ssafy.com",
+                "password": "1234",
+                "name": "김싸피",
+                "nickname": "냠냠박사"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/reset-password": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "비밀번호 찾기 (임시 비밀번호 발송)",
+        "description": "인증된 사용자에게 임시 비밀번호를 이메일로 발송합니다.",
+        "operationId": "resetPassword",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "username": "ssafy_king",
+                "email": "test01@ssafy.com",
+                "code": "123456"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "토큰 재발급 (Refresh)",
+        "description": "리프레시 토큰으로 새 액세스 토큰을 발급받습니다.",
+        "operationId": "refreshToken",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/naver": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "네이버 로그인",
+        "operationId": "naverLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "code": "네이버_인증_코드"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "로그아웃",
+        "description": "DB에서 리프레시 토큰을 삭제합니다.",
+        "operationId": "logout",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "일반 로그인",
+        "description": "아이디와 비밀번호로 로그인하여 JWT 토큰을 발급받습니다.",
+        "operationId": "login",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberDto"
+              },
+              "example": {
+                "username": "ssafy_king",
+                "password": "1234"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/kakao": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "카카오 로그인",
+        "description": "카카오 인가 코드를 받아 회원가입 및 로그인을 처리합니다.",
+        "operationId": "kakaoLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "code": "카카오_인증_코드"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/google": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "구글 로그인",
+        "operationId": "googleLogin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "code": "구글_인증_코드"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/find-username": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "아이디 찾기",
+        "description": "이메일 인증 후 아이디를 반환합니다.",
+        "operationId": "findId",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/email/verify": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "이메일 인증번호 확인",
+        "operationId": "verifyEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "email": "test@ssafy.com",
+                "code": "123456"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/email/send": {
+      "post": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "이메일 인증번호 발송",
+        "operationId": "sendEmail",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "email": "test@ssafy.com"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members/password": {
+      "patch": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "비밀번호 변경",
+        "description": "로그인된 사용자의 비밀번호를 변경합니다.",
+        "operationId": "updatePassword",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "example": {
+                "newPassword": "change1234"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/members/me": {
+      "get": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "내 정보 조회",
+        "operationId": "getMyInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "회원 탈퇴",
+        "operationId": "withdraw",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "건강 정보 입력 (2단계)",
+        "description": "신체 정보를 입력하고 정회원(USER)으로 등업합니다.",
+        "operationId": "updateMyInfo",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MemberDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods": {
+      "get": {
+        "tags": [
+          "food-rest-controller"
+        ],
+        "operationId": "search",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/foods/{code}": {
+      "get": {
+        "tags": [
+          "food-rest-controller"
+        ],
+        "operationId": "detail",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/check-username": {
+      "get": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "아이디 중복 체크",
+        "operationId": "checkUsername",
+        "parameters": [
+          {
+            "name": "username",
+            "in": "query",
+            "description": "확인할 아이디",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/check-nickname": {
+      "get": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "닉네임 중복 체크",
+        "operationId": "checkNickname",
+        "parameters": [
+          {
+            "name": "nickname",
+            "in": "query",
+            "description": "확인할 닉네임",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/auth/check-email": {
+      "get": {
+        "tags": [
+          "1. 회원(Member) API"
+        ],
+        "summary": "이메일 중복 체크",
+        "operationId": "checkEmail",
+        "parameters": [
+          {
+            "name": "email",
+            "in": "query",
+            "description": "확인할 이메일",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "MemberDto": {
+        "required": [
+          "email",
+          "name",
+          "nickname",
+          "username"
+        ],
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "integer",
+            "description": "회원 고유 번호 (PK)",
+            "format": "int64",
+            "readOnly": true
+          },
+          "username": {
+            "maxLength": 20,
+            "minLength": 4,
+            "type": "string",
+            "description": "로그인 아이디",
+            "example": "ssafy_king"
+          },
+          "email": {
+            "type": "string",
+            "description": "이메일 (연락처)",
+            "example": "test01@ssafy.com"
+          },
+          "password": {
+            "type": "string",
+            "description": "비밀번호 (소셜 로그인은 생략 가능)",
+            "writeOnly": true,
+            "example": "1234"
+          },
+          "name": {
+            "maxLength": 10,
+            "minLength": 0,
+            "type": "string",
+            "description": "사용자 실명",
+            "example": "김싸피"
+          },
+          "nickname": {
+            "maxLength": 10,
+            "minLength": 2,
+            "type": "string",
+            "description": "사용자 닉네임 (중복 불가)",
+            "example": "냠냠박사"
+          },
+          "role": {
+            "type": "string",
+            "description": "권한 (ROLE_GUEST: 미인증, ROLE_USER: 정회원)",
+            "readOnly": true,
+            "example": "ROLE_USER"
+          },
+          "provider": {
+            "type": "string",
+            "description": "가입 경로 (LOCAL, KAKAO, GOOGLE, NAVER)",
+            "readOnly": true,
+            "example": "LOCAL"
+          },
+          "birthYear": {
+            "type": "integer",
+            "description": "출생년도",
+            "format": "int32",
+            "example": 1998
+          },
+          "gender": {
+            "type": "string",
+            "description": "성별 (M/F)",
+            "example": "M"
+          },
+          "height": {
+            "type": "number",
+            "description": "키 (cm)",
+            "format": "double",
+            "example": 175.5
+          },
+          "weight": {
+            "type": "number",
+            "description": "몸무게 (kg)",
+            "format": "double",
+            "example": 72
+          },
+          "activityLevel": {
+            "type": "string",
+            "description": "활동량 (LOW, NORMAL, HIGH)",
+            "example": "NORMAL"
+          },
+          "dietGoal": {
+            "type": "string",
+            "description": "식단 목표 (LOSS, MAINTAIN, GAIN)",
+            "example": "LOSS"
+          },
+          "diseaseCodes": {
+            "type": "string",
+            "description": "기저질환 태그 (콤마 구분)",
+            "example": "DIABETES,HYPERTENSION"
+          },
+          "allergyCodes": {
+            "type": "string",
+            "description": "알레르기 태그 (콤마 구분)",
+            "example": "PEACH,SHRIMP"
+          },
+          "tempPassword": {
+            "type": "boolean"
+          }
+        },
+        "description": "회원 정보 객체 (요청/응답 공용)"
+      }
+    },
+    "securitySchemes": {
+      "Bearer Auth": {
+        "type": "http",
+        "name": "Authorization",
+        "in": "header",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

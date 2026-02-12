@@ -1,0 +1,11 @@
+/.metadata/
+Servers
+.metadata
+.vscode
+trip/.metadata
+trip/.settings
+trip/target
+trip/.classpath
+.project
+CLAUDE.md
+AGENTS.md
