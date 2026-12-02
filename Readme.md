@@ -14,6 +14,15 @@
 
 ---
 
+## 김지원의 기여
+
+- 정유찬 님과 함께 Spring Boot 백엔드와 Vue 프론트엔드 개발에 참여했습니다. 팀에서 회원 인증, 식단 기록, 그룹 기능을 웹 서비스로 연결했습니다. [회원 API](https://github.com/xixvivji/bapai/blob/7b4f69c084bcc59fd60ea63c29b7b5e68bc19e4e/BAPAI-backend/src/main/java/com/ssafy/bapai/member/controller/MemberRestController.java)
+- 공개 저장소에 백엔드와 프론트엔드 소스를 함께 정리했습니다. 회원 API와 홈 화면에서 팀이 만든 기능을 살펴볼 수 있습니다. [홈 화면](https://github.com/xixvivji/bapai/blob/7b4f69c084bcc59fd60ea63c29b7b5e68bc19e4e/BapAI-frontend/frontend/src/features/home/pages/HomePage.vue)
+
+![냠냠코치의 식단 홈 대시보드 · 실제 Vue 컴포넌트에 예시 데이터를 넣은 화면](<docs/images/service-home.webp>)
+
+*냠냠코치의 식단 홈 대시보드 · 실제 Vue 컴포넌트에 예시 데이터를 넣은 화면*
+
 ## 2. 핵심 기능 (Key Features)
 
 ### 🤖 AI 식단 분석 및 추천
