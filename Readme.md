@@ -9,15 +9,17 @@
 **냠냠코치**는 단순 식단 기록을 넘어, **사용자의 건강 상태(질병, 알레르기)**를 고려한 AI 기반 식단 분석 및 코칭과, **그룹 경쟁(Gamification)** 요소가 결합된 웹 서비스입니다.  
 개인 맞춤화, 데이터 기반 리포트, 커뮤니티 동기부여를 바탕으로 건강 습관을 돕습니다.
 
-- **팀:** 정유찬, 김지원 (Backend & Frontend)
+- **팀:** 정유찬, 김지원 · **김지원 담당:** 백엔드 및 인프라
 - **핵심 가치:** 개인화(Personalized), 경쟁(Competition), 데이터 기반(Data-Driven)
 
 ---
 
 ## 김지원의 기여
 
-- 정유찬 님과 함께 Spring Boot 백엔드와 Vue 프론트엔드 개발에 참여했습니다. 팀에서 회원 인증, 식단 기록, 그룹 기능을 웹 서비스로 연결했습니다. [회원 API](https://github.com/xixvivji/bapai/blob/7b4f69c084bcc59fd60ea63c29b7b5e68bc19e4e/BAPAI-backend/src/main/java/com/ssafy/bapai/member/controller/MemberRestController.java)
-- 공개 저장소에 백엔드와 프론트엔드 소스를 함께 정리했습니다. 회원 API와 홈 화면에서 팀이 만든 기능을 살펴볼 수 있습니다. [홈 화면](https://github.com/xixvivji/bapai/blob/7b4f69c084bcc59fd60ea63c29b7b5e68bc19e4e/BapAI-frontend/frontend/src/features/home/pages/HomePage.vue)
+백엔드와 인프라를 맡았습니다. 식단 홈에 필요한 데이터를 제공하는 API와, 그 API가 요청을 받는 서버 구성을 함께 다뤘습니다.
+
+- **일간 식단 조회** — `GET /api/diet-logs/me?date=YYYY-MM-DD` 요청에서 로그인한 회원과 날짜를 기준으로 식단과 물 섭취 기록을 조회합니다. 그날의 물 기록이 없으면 섭취량 0잔과 기본 목표 8잔을 반환해 홈 화면에 표시할 수 있게 했습니다. [요청 처리](BAPAI-backend/src/main/java/com/ssafy/bapai/diet/controller/DietRestController.java) · [일간 집계](BAPAI-backend/src/main/java/com/ssafy/bapai/diet/service/DietServiceImpl.java) · [조회 SQL](BAPAI-backend/src/main/resources/mappers/diet/DietMapper.xml)
+- **서버 구성과 관측** — Nginx가 `/api/` 요청을 Spring Boot로 전달합니다. Docker Compose로 백엔드와 Redis, Nginx, Prometheus, Grafana를 함께 구성하고, Prometheus가 Actuator 메트릭을 15초마다 수집하도록 설정했습니다. [Compose 구성](BAPAI-backend/docker-compose.yml) · [요청 전달 설정](BAPAI-backend/nginx/conf.d/default.conf) · [메트릭 수집 설정](BAPAI-backend/prometheus/prometheus.yml)
 
 ![냠냠코치의 식단 홈 대시보드 · 실제 Vue 컴포넌트에 예시 데이터를 넣은 화면](<docs/images/service-home.webp>)
 
